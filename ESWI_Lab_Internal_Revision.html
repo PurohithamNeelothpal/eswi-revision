@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>ESWI Lab Internal — Quick Revision</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#182235;--muted:#667085;--accent:#6558e8;--line:#e5e8f0;--code:#111827}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(130deg,#111827,#29245f);color:white;padding:42px 20px 34px}
+.hero{max-width:1100px;margin:auto}.eyebrow{text-transform:uppercase;letter-spacing:.15em;font-size:.75rem;color:#c7c3ff;font-weight:800}
+h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;margin:10px 0}.hero p{color:#d7d9e7;max-width:680px;margin:10px 0 0}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.pill{border:1px solid #ffffff40;border-radius:999px;padding:5px 12px;font-size:.85rem;color:#f4f3ff}
+.wrap{max-width:1100px;margin:26px auto;padding:0 18px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:22px}
+aside{position:sticky;top:16px;align-self:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+aside strong{display:block;margin:0 0 10px}nav{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}nav a{text-decoration:none;text-align:center;border:1px solid var(--line);border-radius:9px;padding:7px;color:var(--ink);font-size:.88rem}nav a:hover{background:#efedff;border-color:#c9c4ff;color:#4438ca}
+.tools{margin-top:16px;display:grid;gap:8px}input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit}
+button{border:0;border-radius:10px;padding:10px 13px;background:var(--accent);color:white;font:inherit;font-weight:700;cursor:pointer}button.secondary{background:#eeedff;color:#4539c8}button:hover{filter:brightness(.96)}
+main{min-width:0}.intro,.set{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:16px;box-shadow:0 4px 18px #1c27400a}
+h2{margin:0 0 14px;font-size:1.45rem}h3{font-size:1.1rem;margin:22px 0 8px}h4{margin:14px 0 6px}.tag{display:inline-block;font-size:.75rem;font-weight:800;color:#5145c8;background:#efedff;padding:3px 9px;border-radius:999px;margin-bottom:8px}
+.memory{background:#f0fdf4;border-left:4px solid #22a06b;padding:10px 13px;border-radius:8px;margin:12px 0;color:#14532d}
+ol,ul{padding-left:23px}li{margin:5px 0}table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.94rem}th,td{border:1px solid var(--line);padding:9px 10px;text-align:left}th{background:#f7f8fc}
+pre{background:var(--code);color:#e5e7eb;padding:15px;border-radius:11px;overflow:auto;position:relative;font-size:.9rem;line-height:1.55}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.copy{float:right;margin:0 0 8px 8px;padding:6px 10px;font-size:.78rem}
+.note{color:var(--muted);font-size:.88rem}.hide{display:none!important}.end{color:var(--muted);text-align:center;padding:20px}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}aside{position:static}nav{grid-template-columns:repeat(5,1fr)}.intro,.set{padding:17px}table{font-size:.85rem}}
+@media print{header{background:#fff;color:#111;padding:15px 0}.hero p,.eyebrow{color:#333}.wrap{display:block;margin:0;padding:0}aside,.copy,.tools{display:none!important}.intro,.set{box-shadow:none;break-inside:avoid;border:1px solid #ccc}.set{break-before:auto}body{background:white}}
+</style>
+</head>
+<body>
+<header><div class="hero">
+<div class="eyebrow">Quick revision notes</div>
+<h1>ESWI Lab Internal</h1>
+<p>Short, easy-to-remember answers for your lab internal. Use the set buttons, search topics, copy commands, or print the notes.</p>
+<div class="meta"><span class="pill">9 sets in these notes</span><span class="pill">2 questions per set</span><span class="pill">Mobile friendly</span></div>
+</div></header>
+<div class="wrap">
+<aside>
+<strong>Jump to a set</strong>
+<nav id="nav"></nav>
+<div class="tools">
+<input id="search" type="search" placeholder="Search commands or topics…" aria-label="Search notes">
+<button class="secondary" onclick="window.print()">Print / Save PDF</button>
+<button class="secondary" onclick="clearSearch()">Clear search</button>
+</div>
+<p class="note">Tip: On a phone, use your browser menu → Add to Home Screen to keep a shortcut.</p>
+</aside>
+<main id="content">
+<section class="intro"><h2>How to revise</h2>
+<ul><li>Learn the short procedure in numbered steps.</li><li>For practical questions, practise writing the code or commands.</li><li>Remember menu names in Word, Excel and PowerPoint.</li><li>Use the memory line under each answer to recall the order.</li></ul>
+<div class="memory"><b>Revision priority:</b> UNIX commands → HTML/CSS → Word/PowerPoint → installation steps → Excel.</div>
+<p class="note">These notes reproduce the revision material prepared in this chat. Check file-specific wording and field positions against your lab manual where applicable.</p></section>
+
+<section class="set" id="set1"><span class="tag">SET 1</span><h2>Set 1</h2>
+<h3>Q1. Install Linux alongside Windows (Dual Boot)</h3><ol><li>Download the Linux ISO file (Ubuntu).</li><li>Create a bootable USB using Rufus.</li><li>Restart the computer and boot from USB.</li><li>Select “Install Ubuntu” and choose “Install alongside Windows”.</li><li>Allocate disk space and install Linux.</li><li>Restart and choose Windows or Linux from the boot menu.</li></ol><div class="memory">Remember: Download → USB → Boot → Install → Space → Restart.</div>
+<h3>Q2. Student Registration Webpage using HTML</h3>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>&lt;html&gt;
+&lt;body&gt;
+&lt;h2&gt;Student Registration&lt;/h2&gt;
+&lt;form&gt;
+Name: &lt;input type="text"&gt;&lt;br&gt;&lt;br&gt;
+Gender:
+&lt;input type="radio" name="g"&gt;Male
+&lt;input type="radio" name="g"&gt;Female
+&lt;br&gt;&lt;br&gt;
+Hobbies:
+&lt;input type="checkbox"&gt;Reading
+&lt;input type="checkbox"&gt;Sports
+&lt;br&gt;&lt;br&gt;
+&lt;input type="submit" value="Register"&gt;
+&lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre><p class="note">text = typing; radio = one choice; checkbox = multiple choices; submit = send.</p>
+</section>
+
+<section class="set" id="set2"><span class="tag">SET 2</span><h2>Set 2</h2>
+<h3>Q1. UNIX File Permissions</h3><h4>A) CVR.txt — user execute, group read/write, others read</h4>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>touch CVR.txt
+chmod u=x,g=rw,o=r CVR.txt
+chmod 241 CVR.txt
+ls -l CVR.txt</code></pre>
+<h4>B) CVR2.txt — user read/write, group read/write, others read</h4><pre><button class="copy" onclick="copyCode(this)">Copy</button><code>touch CVR2.txt
+chmod u=rw,g=rw,o=r CVR2.txt
+ls -l CVR2.txt</code></pre>
+<h4>C) Create directory and remove execute permission</h4><pre><button class="copy" onclick="copyCode(this)">Copy</button><code>mkdir test
+chmod u-x test
+cd test</code></pre><p>Execute permission is needed to access or enter a directory. Without it, <code>cd</code> fails.</p>
+<h4>D) Find files by name, type and permissions</h4><pre><button class="copy" onclick="copyCode(this)">Copy</button><code>find . -name "CVR.txt"
+find . -type f
+find . -perm 644</code></pre>
+<h3>Q2. Interactive PowerPoint (5 slides)</h3><ol><li>Open PowerPoint → New Presentation.</li><li>Apply a suitable theme.</li><li>Create at least 5 slides.</li><li>Insert SmartArt, tables and pictures.</li><li>Apply transitions and animations.</li><li>Save the presentation.</li></ol><div class="memory">Theme → Slides → SmartArt → Table → Transition → Animation → Save.</div></section>
+
+<section class="set" id="set3"><span class="tag">SET 3</span><h2>Set 3</h2>
+<h3>Q1. Mail Merge</h3><div class="memory">Main document + Data source = Personalized letters.</div><ol><li>Open MS Word and create a letter.</li><li>Mailings → Start Mail Merge → Letters.</li><li>Select Recipients → Type a New List.</li><li>Enter sample data such as Name and Address.</li><li>Insert Merge Fields.</li><li>Preview Results.</li><li>Finish &amp; Merge → Edit Individual Documents.</li></ol>
+<h3>Q2. Excel Data Cleaning</h3><ol><li>Enter at least 10 records.</li><li>Sort the data and use Filter.</li><li>Apply Conditional Formatting.</li><li>Identify duplicates using Remove Duplicates.</li><li>Apply VLOOKUP and HLOOKUP.</li></ol>
+<pre><button class="copy" onclick="copyCode(this)">Copy</button><code>=VLOOKUP(A2,$F$2:$G$10,2,FALSE)
+=HLOOKUP(A2,$B$1:$G$3,2,FALSE)</code></pre><p>VLOOKUP searches vertically; HLOOKUP searches horizontally.</p></section>
+
+<section class="set" id="set4"><span class="tag">SET 4</span><h2>Set 4</h2>
+<h3>Q1. Student Marks Data in Excel</h3><pre><button class="copy" onclick="copyCode(this)">Copy</button><code>=SUM(B2:D2)
+=MIN(B2:D2)
+=MAX(B2:D2)
+=AVERAGE(B2:D2)
+=IF(E2&gt;=35,"PASS","FAIL")</code></pre><ol><li>Enter student names and marks.</li><li>Use SUM, MIN, MAX, AVERAGE and IF.</li><li>Select the data → Insert → Charts.</li><li>Choose Bar, Column or Pie chart.</li><li>Add chart title and gridlines.</li></ol><h4>Gridlines and sheets</h4><ul><li>Add/hide gridlines: View → Gridlines.</li><li>Add sheet: click +.</li><li>Rename: right-click sheet tab → Rename.</li><li>Move: drag the sheet tab.</li></ul>
+<h3>Q2. CSS Selectors</h3><pre><button class="copy" onclick="copyCode(this)">Copy</button><code>&lt;html&gt;
+&lt;head&gt;
+&lt;style&gt;
+h1 { color: blue; }       /* Element */
+* { margin: 5px; }        /* Universal */
+.box { background: yellow; } /* Class */
+#name { color: red; }     /* ID */
+h2, p { font-family: Arial; } /* Group */
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;Student Profile&lt;/h1&gt;
+&lt;h2&gt;About Me&lt;/h2&gt;
+&lt;p id="name"&gt;My name is a student.&lt;/p&gt;
+&lt;p class="box"&gt;I am a student.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre><div class="memory">Element = h1; Universal = *; Class = .; ID = #; Group = comma.</div></section>
+
+<section class="set" id="set5"><span class="tag">SET 5</span><h2>Set 5</h2>
+<h3>Q1. Responsive Webpage using Media Queries</h3><pre><button class="copy" onclick="copyCode(this)">Copy</button><code>&lt;html&gt;
+&lt;head&gt;
+&lt;style&gt;
+body { background: lightblue; font-size: 20px; }
+@media (max-width: 768px) {
+  body { background: lightgreen; font-size: 16px; }
+}
+@media (max-width: 480px) {
+  body { background: pink; font-size: 12px; }
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;Student Information&lt;/h1&gt;
+&lt;p&gt;Name: Student&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre><div class="memory">Desktop → Tablet → Mobile → Change size and color.</div>
+<h3>Q2. GREP Commands</h3><pre><button class="copy" onclick="copyCode(this)">Copy</button><code>nano Employee-Details.txt
+grep '^P' Employee-Details.txt
+grep '^$' Employee-Details.txt
+grep '2000' Employee-Details.txt
+grep '^S.*a$' Employee-Details.txt
+grep -c '^$' Employee-Details.txt</code></pre><table><tr><th>Pattern</th><th>Meaning</th></tr><tr><td><code>^</code></td><td>Beginning</td></tr><tr><td><code>$</code></td><td>Ending</td></tr><tr><td><code>.*</code></td><td>Any characters</td></tr><tr><td><code>-c</code></td><td>Count matching lines</td></tr></table></section>
+
+<section class="set" id="set6"><span class="tag">SET 6</span><h2>Set 6</h2>
+<h3>Q1. Installation of MS Windows</h3><ol><li>Download Windows ISO file.</li><li>Create a bootable USB using Rufus.</li><li>Restart and boot from USB.</li><li>Select language, time and keyboard settings.</li><li>Click Install Now, select partition and install Windows.</li><li>Restart, complete setup and install drivers.</li></ol><div class="memory">ISO → USB → Boot → Install → Partition → Setup.</div>
+<h3>Q2. MS Word Table Operations</h3><ol><li>Open MS Word → Blank Document.</li><li>Insert → Table → 5 rows × 4 columns.</li><li>Enter student details.</li><li>Add row: Layout → Insert Below.</li><li>Delete column: Layout → Delete Columns.</li><li>Split after third row: Layout → Split Table.</li><li>Merge cells: Layout → Merge Cells.</li><li>Apply colors: Table Design → Shading.</li><li>Align text using Layout → Alignment.</li><li>Save the document.</li></ol><div class="memory">Insert → Add → Delete → Split → Merge → Color → Align → Save.</div></section>
+
+<section class="set" id="set7"><span class="tag">SET 7</span><h2>Set 7</h2>
+<h3>Q1. UNIX Filters</h3><pre><button class="copy" onclick="copyCode(this)">Copy</button><code>nano Employee-Details.txt
+head -4 Employee-Details.txt
+tail -5 Employee-Details.txt
+sed -n '6,8p' Employee-Details.txt
+cut -d' ' -f1 Employee-Details.txt
+cut -d' ' -f2,4 Employee-Details.txt</code></pre><p class="note">The cut examples assume space-separated fields and the stated field positions. Adjust delimiter/field numbers to match your actual file.</p>
+<h3>Q2. Assembling Computer Components</h3><ol><li>Prepare the cabinet and motherboard.</li><li>Install the processor (CPU) into the motherboard.</li><li>Install RAM in the memory slots.</li><li>Connect storage devices such as HDD or SSD.</li><li>Install SMPS and connect power cables.</li><li>Connect monitor, keyboard and mouse.</li><li>Switch on the system.</li><li>Enter BIOS and check components.</li><li>Install operating system and drivers.</li></ol><div class="memory">Motherboard → CPU → RAM → Storage → Power → Peripherals.</div></section>
+
+<section class="set" id="set8"><span class="tag">SET 8</span><h2>Set 8</h2>
+<h3>Q1. Create a Professional MS Word Document</h3><ol><li>Open MS Word → Blank Document.</li><li>Type the required content.</li><li>Apply font style, size and alignment.</li><li>Insert tables using Insert → Table.</li><li>Add header and footer using Insert → Header/Footer.</li><li>Set margins and page orientation using Layout.</li><li>Apply borders and page formatting.</li><li>Save using File → Save As.</li></ol><div class="memory">Content → Formatting → Table → Header/Footer → Layout → Save.</div>
+<h3>Q2. UNIX Sort Commands</h3><pre><button class="copy" onclick="copyCode(this)">Copy</button><code>nano Employee-Details.txt
+sort -k4 Employee-Details.txt
+sort -k4nr Employee-Details.txt
+sort -k1 Employee-Details.txt
+ls -l ~ | grep '^d' | wc -l</code></pre><table><tr><th>Option</th><th>Meaning</th></tr><tr><td><code>sort</code></td><td>Sort ascending</td></tr><tr><td><code>-r</code></td><td>Reverse order</td></tr><tr><td><code>-n</code></td><td>Numeric sort</td></tr><tr><td><code>-k</code></td><td>Field/column</td></tr><tr><td><code>|</code></td><td>Pipe</td></tr><tr><td><code>wc -l</code></td><td>Count lines</td></tr></table></section>
+
+<section class="set" id="set9"><span class="tag">SET 9</span><h2>Set 9</h2>
+<h3>Q1. Resume Webpage using HTML</h3><pre><button class="copy" onclick="copyCode(this)">Copy</button><code>&lt;html&gt;
+&lt;body&gt;
+&lt;h1&gt;My Resume&lt;/h1&gt;
+&lt;h2&gt;Student Name&lt;/h2&gt;
+&lt;h3&gt;Career Objective&lt;/h3&gt;
+&lt;p&gt;To develop my skills and knowledge.&lt;/p&gt;
+&lt;h4&gt;Education&lt;/h4&gt;
+&lt;table border="1"&gt;
+&lt;tr&gt;&lt;th&gt;Course&lt;/th&gt;&lt;th&gt;College&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;B.Tech&lt;/td&gt;&lt;td&gt;College Name&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+&lt;h5&gt;Skills&lt;/h5&gt;
+&lt;ul&gt;&lt;li&gt;C Programming&lt;/li&gt;&lt;li&gt;HTML&lt;/li&gt;&lt;/ul&gt;
+&lt;h6&gt;Declaration&lt;/h6&gt;
+&lt;p&gt;I declare that the information is true.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre><p class="note">Remember: h1 to h6, paragraph, list, table.</p>
+<h3>Q2. UNIX Links and Copy Commands</h3><h4>A) Soft and Hard Links</h4><pre><button class="copy" onclick="copyCode(this)">Copy</button><code>touch file1.txt
+touch file2.txt
+ln -s file1.txt softlink
+ln file2.txt hardlink
+ls -l</code></pre><ul><li>Soft link: shortcut/reference to a file.</li><li>Hard link: another directory entry for the same file data.</li></ul>
+<h4>B) Copy using absolute and relative paths</h4><pre><button class="copy" onclick="copyCode(this)">Copy</button><code>cp ~/file.txt ~/subdir/
+cp file.txt subdir/</code></pre>
+<h4>C) Copy all C files using wildcard</h4><pre><button class="copy" onclick="copyCode(this)">Copy</button><code>cp ~/*.c ~/subdir/</code></pre>
+<h4>D) Long list current directory</h4><pre><button class="copy" onclick="copyCode(this)">Copy</button><code>ls -l</code></pre></section>
+<div class="end">You've got this. Revise the memory lines, then practise the commands once without looking.</div>
+</main></div>
+<script>
+const nav=document.getElementById('nav');
+for(let i=1;i<=9;i++){const a=document.createElement('a');a.href='#set'+i;a.textContent='Set '+i;nav.appendChild(a)}
+function copyCode(btn){const code=btn.parentElement.querySelector('code').innerText;navigator.clipboard.writeText(code).then(()=>{btn.textContent='Copied!';setTimeout(()=>btn.textContent='Copy',1200)}).catch(()=>{btn.textContent='Select & copy'})}
+function clearSearch(){document.getElementById('search').value='';filterNotes()}
+function filterNotes(){const q=document.getElementById('search').value.toLowerCase();document.querySelectorAll('.set').forEach(s=>{s.classList.toggle('hide',!s.innerText.toLowerCase().includes(q))});document.querySelector('.intro').classList.toggle('hide',!!q)}
+document.getElementById('search').addEventListener('input',filterNotes);
+</script>
+</body></html>
